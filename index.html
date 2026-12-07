@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub | Events & Registration</title>
+  <meta name="description" content="Discover and register for upcoming campus events." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home"><span class="brand-mark">EH</span> EventHub</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#about">About</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <button id="themeToggle" class="icon-button" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Discover • Learn • Connect</span>
+        <h1>Your next great experience <span>starts here.</span></h1>
+        <p>Explore curated workshops, seminars and cultural events, and reserve your spot in just a few clicks.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#events">Explore Events</a>
+          <a class="button secondary" href="#register">Register Now</a>
+        </div>
+        <div class="stats">
+          <div><strong id="eventCount">0</strong><small>Upcoming Events</small></div>
+          <div><strong>500+</strong><small>Participants</small></div>
+          <div><strong>20+</strong><small>Organizers</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="glow-card">
+          <span>Featured Event</span>
+          <h2>Tech Innovation Summit</h2>
+          <p>📅 18 December 2026</p>
+          <p>📍 Central Auditorium</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <div class="section-heading">
+        <div><span class="eyebrow">Don't miss out</span><h2>Upcoming Events</h2></div>
+        <div class="filters" id="eventFilters"></div>
+      </div>
+      <div id="eventsGrid" class="events-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="register" class="section registration-section">
+      <div class="registration-copy">
+        <span class="eyebrow">Join an event</span>
+        <h2>Reserve Your Seat</h2>
+        <p>Complete the form and receive a unique registration ID for entry confirmation.</p>
+      </div>
+      <form id="registrationForm" class="card-form" novalidate>
+        <div class="form-grid">
+          <label>Full Name<input name="name" type="text" placeholder="Enter your full name" required minlength="3" /></label>
+          <label>Email Address<input name="email" type="email" placeholder="you@example.com" required /></label>
+          <label>Phone Number<input name="phone" type="tel" placeholder="10-digit mobile number" required pattern="[0-9]{10}" /></label>
+          <label>Select Event<select name="eventName" id="eventSelect" required><option value="">Choose an event</option></select></label>
+        </div>
+        <label>Additional Message<textarea name="message" rows="3" placeholder="Any accessibility or participation details?"></textarea></label>
+        <button class="button primary full" type="submit">Complete Registration</button>
+        <p id="formMessage" class="form-message" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="about" class="section about">
+      <div><span class="eyebrow">About EventHub</span><h2>Where ideas become experiences</h2></div>
+      <p>EventHub simplifies event discovery and registration for students, professionals and organizations.</p>
+    </section>
+  </main>
+
+  <footer><p>© 2026 EventHub. Internship Project.</p></footer>
+  <div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>
