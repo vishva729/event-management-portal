@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventHub Admin</title>
+  <link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span>EH</span> EventHub</a><a href="index.html" class="back-link">← Public site</a></header>
+  <main class="container">
+    <section id="loginPanel" class="login-card">
+      <div class="eyebrow">Management portal</div><h1>Administrator Login</h1><p>Sign in to review event registrations.</p>
+      <form id="loginForm">
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Sign in</button>
+        <p id="loginMessage" class="message" role="alert"></p>
+      </form>
+      <small>Configure admin credentials in Apps Script Project Settings → Script properties.</small>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading"><div><div class="eyebrow">Overview</div><h1>Registration Dashboard</h1><p>Review and manage participant registrations.</p></div><button id="logoutButton" class="button secondary">Log out</button></div>
+      <div class="toolbar"><input id="searchInput" type="search" placeholder="Search name, email, event or ID"><button id="refreshButton" class="button secondary">↻ Refresh</button></div>
+      <div class="summary"><article><span>Total registrations</span><strong id="totalCount">0</strong></article><article><span>Events represented</span><strong id="eventTotal">0</strong></article></div>
+      <div id="statusMessage" class="status" role="status"></div>
+      <div class="table-wrap"><table><thead><tr><th>Registration ID</th><th>Participant</th><th>Contact</th><th>Event</th><th>Registered</th><th>Message</th></tr></thead><tbody id="registrationsBody"></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>
